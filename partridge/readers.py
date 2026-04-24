@@ -119,8 +119,7 @@ def _busiest_date(feed: Feed) -> Tuple[datetime.date, FrozenSet[str]]:
     trip_counts_by_date = _trip_counts_by_date(feed)
 
     def max_by(kv: Tuple[datetime.date, int]) -> Tuple[int, int]:
-        date, count = kv
-        return count, -date.toordinal()
+        pass
 
     date, _ = max(trip_counts_by_date.items(), key=max_by)
     service_ids = service_ids_by_date[date]
@@ -140,8 +139,7 @@ def _busiest_week(feed: Feed) -> Dict[datetime.date, FrozenSet[str]]:
         weekly_dates[key].add(date)
 
     def max_by(kv: Tuple[Week, int]) -> Tuple[int, int]:
-        week, count = kv
-        return count, -week.toordinal()
+        pass
 
     week, _ = max(weekly_trip_counts.items(), key=max_by)
     dates = sorted(weekly_dates[week])

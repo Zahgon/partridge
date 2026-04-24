@@ -38,10 +38,7 @@ def write_feed_dangerously(
     with tempfile.TemporaryDirectory() as tmpdir:
 
         def write_node(node):
-            df = feed.get(node)
-            if not df.empty:
-                path = os.path.join(tmpdir, node)
-                df.to_csv(path, index=False)
+            pass
 
         pool = ThreadPool(len(nodes))
         try:
